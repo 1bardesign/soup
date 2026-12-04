@@ -180,7 +180,7 @@ function profiler:draw_result()
 	local line_height = f:getHeight() * f:getLineHeight()
 	local list_width = 550
 	local labels = {
-		"current",
+		"current "..love.timer.getFPS().."fps",
 		"worst",
 	}
 	for list_i, list in ipairs(table.append_inplace({self:result()}, self._worst)) do

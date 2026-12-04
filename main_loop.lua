@@ -143,7 +143,7 @@ function main_loop:new(args)
 				--give the cpu a break proportionate to how much spare time we have
 				local time_until_now = love.timer.getTime() - start_of_loop
 				local sleep_f = math.clamp01((time_until_now * 1.2) / self.frametime)
-				local sleep_time = math.lerp(self.frametime / 2, 0, sleep_f)
+				local sleep_time = math.min(0.001, math.lerp(self.frametime / 2, 0, sleep_f))
 				if sleep_time > 0 then
 					self:profiler_push("sleep")
 					love.timer.sleep(sleep_time)
